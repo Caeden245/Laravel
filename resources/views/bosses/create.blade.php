@@ -19,7 +19,15 @@
       <label for="description">Description:</label>
       <input type="text" id="description" name="description" />
     </div>
-
+    <div>
+      <label for="weakness_id">Weakness:</label>
+<select name="weakness_id" id="weakness_id">
+    @foreach ($weaknesses as $weakness)
+        <option value="{{ $weakness->id }}">{{ $weakness->name }}</option>
+    @endforeach
+</select>
+    
+    </div>
     <div>
       <button type="submit">Save the Boss Information</button>
     </div>

@@ -1,9 +1,17 @@
 <x-layout title="List the bosses">
+  @auth
   <h1>Here's a list of bosses</h1>
   @foreach ($bosses as $boss)
     <div>
-      <h2>{{ $boss->name }}</h2>
+      <a href="/bosses/{{ $boss->id }}">{{ $boss->bossname }}</a>
       <p>{{ $boss->description }}</p>
+      
+      
     </div>
   @endforeach
+  @endauth
+  @guest
+  <p> Please log in to view the contents of this website
+  </p>
+  @endguest
 </x-layout>

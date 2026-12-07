@@ -40,6 +40,13 @@ class BossController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'bossname' => 'required|string|max:50',
+            'description' => 'required|string',
+            'hp' => 'required|integer|min:1',
+            'location' => 'required|string|max:50',
+            'weakness_id' => 'required|exists:weaknesses,id',
+        ]);
         $boss = new Bosses;
         $boss->bossname = $request->input('bossname');
         $boss->description = $request->input('description');
@@ -48,12 +55,21 @@ class BossController extends Controller
         $boss->weakness_id = $request->input('weakness_id');
         $boss->save();
 
-        return redirect('/bosses');
+        return redirect('/bosses')->with('success', 'Boss has been added.');
     }
 
     public function update(Request $request, int $id)
     {
+        
         $boss = Bosses::findorFail($id);
+        $request->validate([
+            'bossname' => 'required|string|max:50',
+            'description' => 'required|string',
+            'hp' => 'required|integer|min:1',
+            'location' => 'required|string|max:50',
+            'weakness_id' => 'required|exists:weaknesses,id',
+        ]);
+
         $boss->bossname = $request->input('bossname');
         $boss->description = $request->input('description');
         $boss->hp = $request->input('hp');

@@ -8,7 +8,7 @@
   <body>
     @auth
     <div>
-        Logged in as {{Auth::user()->name}}
+        <span class="login-status">Logged in as {{Auth::user()->name}}</span>
         <form method='POST' action='/logout'>
             @csrf
             <button type='submit'>Logout</button>
@@ -21,12 +21,14 @@
         @can('edit')
         <li><a href="/bosses/create">Add new boss</a></li>
         @endcan
-        <li><a href="/about">About</a></li>
         @guest
         <li><a href="/login">Sign In</a></li>
         @endguest
       </ul>
     </nav>
     {{$slot}}
+    <footer>
+    <p>DS3 Bosses</p>
+</footer>
   </body>
 </html>

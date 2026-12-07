@@ -1,5 +1,15 @@
 <x-layout title="Edit a boss">
     <h1>Edit the details for {{$boss->bossname}}</h1>
+
+    @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
     <form action="/bosses/{{$boss->id}}" method="POST">
     @csrf
     @method('PATCH')

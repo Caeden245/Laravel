@@ -5,6 +5,9 @@
     <div>
       <a href="/bosses/{{ $boss->id }}">{{ $boss->bossname }}</a>
       <p>{{ $boss->description }}</p>
+      <p>HP: {{ $boss->hp }}</p>
+      <p>Location: {{ $boss->location }}</p>
+      <p>Weakness: {{ $boss->weaknesses->name }}</p>
       
       
     </div>
